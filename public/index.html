@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-discord-bot | @jmjlabs Slash-Command &amp; Guild Interaction Simulator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-discord-bot</h1>
+      </div>
+      <span class="pill">Ed25519 Webhook Engine + Interactive Slash-Command Guild Simulator</span>
+    </header>
+
+    <div class="guild-layout">
+      <aside class="cmd-sidebar">
+        <div class="side-title">ACTIVE ACTOR</div>
+        <select id="user-select" aria-label="Simulated Discord Member">
+          <option value="u_jinto|jinto" selected>@jinto (Architect)</option>
+          <option value="u_ada|ada">@ada (Systems Peer)</option>
+          <option value="u_linus|linus">@linus (Reviewer)</option>
+        </select>
+
+        <div class="side-title" style="margin-top:0.85rem">QUICK SLASH PRESETS</div>
+        <div class="preset-btns" id="preset-btns">
+          <button type="button" data-cmd="/ping">/ping</button>
+          <button type="button" data-cmd="/calc (2^10 - 24) / 5">/calc (2^10 - 24) / 5</button>
+          <button type="button" data-cmd="/roll 3d8">/roll 3d8</button>
+          <button type="button" data-cmd="/poll Preferred Backend? | Rust, Go, Java 25">/poll Backend? | Rust, Go, Java 25</button>
+          <button type="button" data-cmd="/kv set region ap-south-1">/kv set region ap-south-1</button>
+          <button type="button" data-cmd="/kv list">/kv list</button>
+        </div>
+      </aside>
+
+      <main class="channel-pane">
+        <div class="channel-head"># systems-bot-testing &middot; Interaction Stream</div>
+        <div id="message-feed" class="message-feed"></div>
+
+        <form id="slash-form" class="slash-form">
+          <input id="slash-input" type="text" placeholder="Type /ping, /calc 12*8, /roll 2d20, /kv set k v, or /poll Question? | A, B, C" required />
+          <button type="submit" class="btn-primary">Dispatch Interaction</button>
+        </form>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="./client.js"></script>
+</body>
+</html>

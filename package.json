@@ -1,0 +1,18 @@
+{
+  "name": "@jmjlabs/app-discord-bot",
+  "version": "1.0.0",
+  "description": "Discord HTTP Interactions Webhook Bot & Slash-Command Engine built on Bun featuring Ed25519 request signature verification, interactive button polls, safe math expression parser, KV store, token-bucket rate limiting, and a browser Guild Simulator.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}
